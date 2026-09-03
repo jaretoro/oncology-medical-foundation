@@ -1,5 +1,6 @@
 import React from "react";
 import PillButton from "./PillButton";
+import SafeImage from "./SafeImage";
 
 // One fundraising campaign: photo, goal, progress bar, and a donate CTA —
 // the card pattern used for each of the foundation's capital campaigns.
@@ -10,10 +11,10 @@ const CampaignCard = ({ tag, title, goal, pct, image, reverse = false }) => (
     } bg-white rounded-3xl overflow-hidden ring-1 ring-black/5`}
   >
     <div className="w-full md:w-[45%]">
-      <img
+      <SafeImage
         src={image}
         alt=""
-        className="w-full h-[220px] md:h-full object-cover"
+        className="w-full h-[220px] md:h-full min-h-[220px] object-cover"
       />
     </div>
     <div className="w-full md:w-[55%] p-6 md:p-8 flex flex-col justify-center">

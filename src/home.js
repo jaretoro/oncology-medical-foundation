@@ -21,6 +21,7 @@ import Footer from "./component/Footer";
 import ScrollAnimation from "react-animate-on-scroll";
 import Blog from "./component/blogs";
 import BrandMotif from "./component/BrandMotif";
+import SafeImage from "./component/SafeImage";
 import SoftBlobs from "./component/SoftBlobs";
 import Chip from "./component/Chip";
 import PillButton from "./component/PillButton";
@@ -239,21 +240,21 @@ const Home = () => {
           className="relative mySwiper max-w-[805px] rounded-3xl overflow-hidden h-full mt-[40px] md:mt-[60px]"
         >
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/elementor/thumbs/3B94BBCC-28E4-43B2-9148-26142B2A7A00.png-ps1milvxmw76e3izer49izqmis9i4mo1aaz9o9or52.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/elementor/thumbs/12C54768-F144-474A-A828-2DD7B6041E81.png-ps1mik09984lqvlppqb0e07pc0irp8gkm1oapprjhi.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/elementor/thumbs/C6953836-E403-4033-9032-F94D54ACF52F.png-ps1mii4kvk213nog0phr90os58s19u93xsdbr5ubty.jpg"
               alt=""
               className="h-full w-full object-cover"
@@ -420,7 +421,7 @@ const Home = () => {
         </div>
       </section>
       <section className="relative min-h-[45vh] md:min-h-[50vh] mx-[16px] md:mx-[30px] my-[40px] md:my-[60px] rounded-3xl overflow-hidden flex flex-col justify-center">
-        <img
+        <SafeImage
           src="https://oncomhfoundation.org/wp-content/uploads/2022/07/2A5FB06D-5BD6-4353-8A51-FE75014A23B9.png-1.jpg"
           loading="lazy"
           alt=""
@@ -476,12 +477,10 @@ const Home = () => {
                 key={facility.label}
                 className="bg-white rounded-3xl overflow-hidden ring-1 ring-black/5"
               >
-                <img
-                  loading="lazy"
-                  decoding="async"
+                <SafeImage
                   className="h-[160px] w-full object-cover"
                   src={facility.img}
-                  alt=""
+                  alt={facility.label}
                 />
                 <div className="py-5 px-5">
                   <p className="text-brand-ink text-[15px]">{facility.label}</p>
@@ -550,42 +549,42 @@ const Home = () => {
           className="mySwiper w-full md:w-[70%] mx-auto h-[300px] md:h-[400px] rounded-3xl overflow-hidden"
         >
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0010-1024x768.jpg"
               alt=""
               className=" w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0006-1024x768.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0009-1024x768.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0011-1024x768.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0008-1024x768.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2023/08/IMG-20230801-WA0014-1024x768.jpg"
               alt=""
               className="h-full w-full object-cover"
@@ -637,7 +636,7 @@ const Home = () => {
             </p>
           </div>
           <div className="rounded-3xl overflow-hidden bg-brand-magenta-light flex justify-center items-center p-6">
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/07/Oncologycentreed-1024x925.png"
               alt=""
               className="h-[280px] md:h-[360px]"
@@ -668,49 +667,49 @@ const Home = () => {
           className="mySwiper w-full md:w-[70%] mx-auto h-[200px] rounded-3xl overflow-hidden"
         >
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG_20210223_104036-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG_20210223_114003_resized_20220721_023617762-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG_20210223_113958_resized_20220721_023618431-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG_20221013_132346-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG_20221013_130927-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG-20221020-WA0004-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"
             />
           </SwiperSlide>
           <SwiperSlide>
-            <img
+            <SafeImage
               src="https://oncomhfoundation.org/wp-content/uploads/2022/11/IMG-20221020-WA0010-150x150.jpg"
               alt=""
               className="h-full w-full object-cover"

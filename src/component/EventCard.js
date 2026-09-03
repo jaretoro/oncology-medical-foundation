@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/pagination";
 import { EffectFade, Autoplay, Pagination, Navigation } from "swiper/modules";
+import SafeImage from "./SafeImage";
 
 // One outreach event: title, quick-scan meta pills (date, attendance,
 // topic) pulled out of the narrative text, the description, and a photo
@@ -39,7 +40,12 @@ const EventCard = ({ title, meta = [], children, images = [] }) => (
       >
         {images.map((src) => (
           <SwiperSlide key={src}>
-            <img src={src} alt="" className="h-full w-full object-cover" />
+            <SafeImage
+              src={src}
+              alt=""
+              tone="magenta"
+              className="h-full w-full object-cover"
+            />
           </SwiperSlide>
         ))}
       </Swiper>

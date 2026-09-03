@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import SafeImage from "./SafeImage";
 
 // Photo + bio, with the long ones (board veterans with decades of history)
 // gated behind "Continue reading" so the page stays scannable — same
@@ -9,10 +10,11 @@ const TeamMemberCard = ({ image, name, role, children, extra }) => {
   return (
     <li className="bg-white rounded-3xl ring-1 ring-black/5 overflow-hidden flex flex-col md:flex-row">
       <div className="w-full md:w-[36%] shrink-0">
-        <img
+        <SafeImage
           src={image}
           alt={name}
-          className="w-full h-[260px] md:h-full object-cover"
+          tone="magenta"
+          className="w-full h-[260px] md:h-full min-h-[260px] object-cover"
         />
       </div>
       <div className="w-full md:w-[64%] p-6 md:p-8">
