@@ -1,91 +1,99 @@
 import React from "react";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
+import Chip from "./component/Chip";
+import StoryCard from "./component/StoryCard";
 
 const Stories = () => {
   return (
     <div>
       <Navbar />
-      <section
-        className="bg-[url(https://oncomhfoundation.org/wp-content/uploads/2022/07/3D20AD18-6D5E-46AA-BB72-B71957E0501E.png-1.jpg)] 
-bg-no-repeat h-[50vh] md:h-[90vh] bg-cover bg-fixed"
-      >
-        <div className="bg-black opacity-70 w-full h-full  py-[80px] md:py-[20%] text-white  px-[16px] md:px-[50px] lg:px-[100px]">
-          <p className="text-[42px] md:text-[48px] lg:text-[72px] font-bold mb-[18px] md:mb-[24px] lg:w-[50%]">
+      <section className="relative min-h-[42vh] md:min-h-[52vh] mx-[16px] md:mx-[30px] mt-[16px] rounded-3xl overflow-hidden flex flex-col justify-center">
+        <img
+          src="./asset/bloodbag.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-brand-magenta-deep/90" />
+        <div className="relative px-[24px] md:px-[60px] py-[32px]">
+          <div className="mb-5">
+            <Chip people>Real Families, Real Outcomes</Chip>
+          </div>
+          <h1 className="font-display text-white text-[32px] md:text-[48px] leading-[1.1] mb-4 max-w-[16ch]">
             Our Cancer Stories
+          </h1>
+          <p className="text-gray-200 text-[15px] md:text-[17px] max-w-[60ch]">
+            Ten accounts from the families we've walked alongside — told
+            honestly, including the outcomes we wish had been different.
           </p>
-          <div className="h-2 w-[60px] bg-yellow-500" />
         </div>
       </section>
-      <section className="py-[60px] md:py-[80px] gap-[30px] px-[16px] md:px-[30px]  items-center  ">
-        <div className="flex justify-between items-center w-[80%] md:w-[50%] lg:w-[40%] mx-auto mb-3">
-          <div className="h-2 w-7 bg-orange-500" />{" "}
-          <p className="font-semibold text-[18px] md:text-[20px]">
-            SOME OF OUR
-          </p>
-          <div className="h-2 w-7 bg-orange-500" />
-        </div>
-        <h3 className="text-[#001c31] text-[20px] md:text-[24px] lg:text-[27px] text-center font-bold mb-[36px] md:mb-[50px]">
-          CANCER STORIES
-        </h3>
 
-        <div className="flex flex-col gap-6 max-w-[600px] mx-auto">
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 1:</p>
-            <p className="mb-3">
-              A 48yrs old widow with children who are still young and schooling.
-            </p>
-            <p>Nature: Breast Cancer</p>
+      <section className="py-[60px] md:py-[80px] px-[16px] md:px-[30px]">
+        <div className="flex justify-center mb-4">
+          <Chip people>The Accounts</Chip>
+        </div>
+        <p className="text-gray-500 text-[14.5px] text-center max-w-[60ch] mx-auto mb-12 md:mb-16">
+          Each case below is a real family we've supported. Tap "Continue
+          reading" for the full account.
+        </p>
+
+        <div className="flex flex-col gap-6 max-w-[720px] mx-auto">
+          <StoryCard
+            caseNumber={1}
+            tag="Breast Cancer"
+            summary="A 48-year-old widow with children still young and schooling. Breast Cancer, Stage III — reported when she contacted the foundation on November 3, 2020."
+            name="Mrs Docas Okeowo"
+            location="Ikorodu"
+          >
             <p className="mb-3">Date she detected: March 2020</p>
-            <p className="mb-3">
-              Date she contacted the foundation: November 3, 2020 Stage cancer
-              was reported: Stage III
-            </p>
             <p className="mb-3">Reasons she contacted the foundation: money</p>
-            <p>
-              What she had done earlier: visited a facility where they place her
-              on wrong drugs and false hope.
-              <br />
-              <br />
-              The role the foundation played: the foundation attempted to advise
-              her to use a suitable oncology facility, but the patient was
-              referred to a private center due to delay and inaccessibility of
-              the public facility they visited. The foundation then had to just
-              support with funds, monitoring, professional networking and
-              advise.
-              <br /> <br />
-              Reports: The patient was billed for biopsy sampling, but the
-              doctors realized that the case was an emergency, and then advised
-              them for prompt mastectomy procedure. Mastectomy was done and the
-              patient started the prescribed courses of chemotherapy.
-              <br /> <br />
-              Outcome: The patient took the first chemotherapy, and on the 2nd
-              chemotherapy visit, metastasis to the lung was confirmed by an
-              X-ray, and the patient couldn’t make it. She died!
+            <p className="mb-3">
+              What she had done earlier: visited a facility where they placed
+              her on wrong drugs and false hope.
             </p>
             <p className="mb-3">
+              The role the foundation played: the foundation attempted to
+              advise her to use a suitable oncology facility, but the patient
+              was referred to a private center due to delay and
+              inaccessibility of the public facility they visited. The
+              foundation then had to just support with funds, monitoring,
+              professional networking and advise.
+            </p>
+            <p className="mb-3">
+              Reports: The patient was billed for biopsy sampling, but the
+              doctors realized that the case was an emergency, and then
+              advised them for prompt mastectomy procedure. Mastectomy was
+              done and the patient started the prescribed courses of
+              chemotherapy.
+            </p>
+            <p className="mb-3">
+              Outcome: The patient took the first chemotherapy, and on the
+              2nd chemotherapy visit, metastasis to the lung was confirmed by
+              an X-ray, and the patient couldn't make it. She died.
+            </p>
+            <p className="mb-2">
               Our Observations: The patient's outcome was constrained by
             </p>
-            <ul className="mb-3">
-              <li>• Poverty</li>
-              <li>• Late presentation or detection</li>
-              <li>• Inappropriate helps</li>
-              <li>• Inaccessible oncology</li>
-              <li>• Ignorance</li>
+            <ul className="mb-3 list-disc pl-5">
+              <li>Poverty</li>
+              <li>Late presentation or detection</li>
+              <li>Inappropriate helps</li>
+              <li>Inaccessible oncology</li>
+              <li>Ignorance</li>
               <li>
-                • Oncologist: Inappropriately trained oncology professionals,
+                Oncologist: Inappropriately trained oncology professionals,
                 especially for chemo administration.
               </li>
             </ul>
             <p className="mb-2">
               Our further observation in relation to her medical handling are
-              highlighted below:{" "}
+              highlighted below:
             </p>
-
-            <ol className="list-decimal flex flex-col gap-2">
+            <ol className="list-decimal pl-5 flex flex-col gap-1">
               <li>The chemotherapy drugs administered got her hands burnt.</li>
               <li>
-                The quality of the Chemotherapy drug could not be ascertained
+                The quality of the chemotherapy drug could not be ascertained
                 because it was bought in the open market.
               </li>
               <li>
@@ -93,158 +101,133 @@ bg-no-repeat h-[50vh] md:h-[90vh] bg-cover bg-fixed"
                 ascertained before the next course of chemo administration.
               </li>
             </ol>
+          </StoryCard>
 
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Mrs Docas Okeowo
-              </h4>
-              <p className="text-red-700 font-bold text-lg">IKORODU</p>
-            </div>
-          </div>
-          <div className="text-[#3c4050] mt-8 md:mt-10">
-            <p className="mb-3">Case 2:</p>
-
-            <p className="mt-3 mb-2">Occupation; Civil servant</p>
-            <p className="mb-3">Case: Eye cancer</p>
+          <StoryCard
+            caseNumber={2}
+            tag="Eye Cancer"
+            summary="A civil servant who first noticed her eyes itching. Advised to have surgery to excise the eye, but was too anxious to go ahead at first."
+            name="Mrs Mubo Adegabi"
+            location="Lagos State"
+          >
             <p className="mb-3">
-              History:
-              <br /> {"\n"}
-              She first noticed that her eyes were itching, then she visited an
-              hospital where they first told her she had a sort of eye cancer.
-              She was advised to agree for surgical treatment which would
-              involve excising the eye but she was very anxious and didn’t want
-              to go ahead.
-              <br />
-              <br />
+              History: She first noticed that her eyes were itching, then she
+              visited a hospital where they first told her she had a sort of
+              eye cancer. She was advised to agree to surgical treatment
+              which would involve excising the eye but she was very anxious
+              and didn't want to go ahead.
+            </p>
+            <p className="mb-3">
               She later was advised to seek a second opinion with our
-              foundation, which she did. We enlightened her and encourage her to
-              think more of saving her life than her eyes, and she reconsidered
-              her decision. She was scheduled for pre-surgery treatments to
-              include rounds of chemotherapy. She was taken through series of
-              tests to include brain and neck CT scan and other requisite tests
-              which she did. She was later admitted for surgery. The surgery was
-              done and the blood result revealed anemia. She was transfused. But
-              she died before she was discharged.
-              <br />
-              She was later admitted for surgery, surgery done, the blood
-              work-up revealed anaemia. She was transfused. But she died before
-              she was discharged.
+              foundation, which she did. We enlightened her and encouraged
+              her to think more of saving her life than her eyes, and she
+              reconsidered her decision. She was scheduled for pre-surgery
+              treatments to include rounds of chemotherapy, and taken through
+              a series of tests including brain and neck CT scan and other
+              requisite tests. She was later admitted for surgery. The
+              surgery was done and the blood result revealed anemia. She was
+              transfused, but she died before she was discharged.
             </p>
             <p className="mb-3">
               Our Inference: Health financing is a major factor mitigating
               effective cancer treatment. Too much time was taken while the
-              patient was looking for money to run the tests and procedures. The
-              condition kept getting irredeemable taking advantage of the
-              delays.
+              patient was looking for money to run the tests and procedures.
+              The condition kept getting irredeemable, taking advantage of
+              the delays.
             </p>
-            <p>
-              The foundation sponsored the most of the treatment from surgery to
+            <p className="mb-3">
+              The foundation sponsored most of the treatment from surgery to
+              chemotherapy. She passed away on the second application of
               chemotherapy.
             </p>
+            <p>All treatment was done at LASUTH.</p>
+          </StoryCard>
+
+          <StoryCard
+            caseNumber={3}
+            tag="Breast Cancer"
+            summary="A 47-year-old divorcee with children, a high school teacher, who resorted to herbs and nature before contacting the foundation."
+            name="Mrs Docas Okeowo"
+            location="Ijebu Ode"
+          >
+            <p className="mb-3">Occupation: Secondary school teacher</p>
             <p className="mb-3">
-              She pass away on the second application of chemotherapy.
+              Date she detected: not certain, but seemed early
             </p>
-
-            <p className="mb-2">All treatment was done at LASUTH</p>
-
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Mrs Mubo Adegabi
-              </h4>
-              <p className="text-red-700 font-bold text-lg">LAGOS STATE</p>
-            </div>
-          </div>
-
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 3:</p>
-            <p className="mb-3">Occupation- Secondary school teacher</p>
             <p className="mb-3">
-              Description: A 47yrs old divorcee with children, a high school
-              teacher 
+              Date she contacted the foundation: November 2020
             </p>
-            <p className="mb-3">Nature: Breast Cancer</p>
-            <p className="mb-3">Date she detected: not certain, but seemed early</p>
-            <p className="mb-3">Date she contacted the foundation: November 2020</p>
-            <p className="mb-3">Reasons she contacted: Money</p>
+            <p className="mb-3">Reasons she contacted: money</p>
             <p className="mb-3">
-              What she had done earlier: resorted to herbs and nature. She had
-              been anxious of chemotherapy and she defiled the advise for
+              What she had done earlier: resorted to herbs and nature. She
+              had been anxious of chemotherapy and defied the advice for
               orthodox procedures.
-              <br />
-              <br />
-              The role the foundation played: We arranged counselling sessions,
-              sponsored and finance more tests.
             </p>
             <p className="mb-3">
-              Report: She absconded and refused every advice of orthodox
-              procedures. She expressed her blunt reservations for chemotherapy
-              because of it’s cytotoxic effect.
-            </p>
-            <p>
-              Outcome: We got the report of our death after like 2 years that
-              she absconded.
+              The role the foundation played: we arranged counselling
+              sessions, sponsored and financed more tests.
             </p>
             <p className="mb-3">
-              Our Observations: The patient's outcome was constrained by
+              Report: She absconded and refused every piece of advice for
+              orthodox procedures. She expressed her blunt reservations for
+              chemotherapy because of its cytotoxic effect.
+            </p>
+            <p className="mb-3">
+              Outcome: We got the report of her death after about 2 years
+              since she absconded.
             </p>
             <p className="mb-2">
-              Outcome: We got the report of our death after like 2 years that
-              she absconded.
+              Our Observations: the patient's outcome was constrained by
             </p>
-            <ul className="mb-3">
-              <li>• Depression</li>
-              <li>• Delusion</li>
-              <li>• Poverty</li>
-              <li>• Mental stress</li>
-              <li>• Inability to submit to superior idea</li>
+            <ul className="list-disc pl-5">
+              <li>Depression</li>
+              <li>Delusion</li>
+              <li>Poverty</li>
+              <li>Mental stress</li>
+              <li>Inability to submit to superior idea</li>
             </ul>
+          </StoryCard>
 
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Mrs Docas Okeowo
-              </h4>
-              <p className="text-red-700 font-bold text-lg">IJEBU ODE</p>
-            </div>
-          </div>
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 4:</p>
-            <p className="mb-3">Description: A 49yrs old female</p>
-            <p>Nature: advance Gastric cancer</p>
-            <p>Date she detected: not certain</p>
-
+          <StoryCard
+            caseNumber={4}
+            tag="Gastric Cancer"
+            summary="A 49-year-old female with advanced gastric cancer — the multispecialty management plan her case needed was unaffordable to both patient and foundation."
+          >
+            <p className="mb-3">Date she detected: not certain</p>
             <p className="mb-3">
               What she had done earlier: she was in a standard hospital for
-              investigations The role the foundation played: sought the best
-              Oncology facility and professional for her to consider.
+              investigations. The role the foundation played: sought the
+              best oncology facility and professional for her to consider.
             </p>
             <p className="mb-3">
-              Report: We got one of our oncologist who designed a suitable
-              management guidelines for her.
-              <br />
-              <br />
-              She was to be handled by multispecialty schedule, and with the top
-              of the range cancer drugs, but the cost was very huge and seemed
-              unaffordable to the patient, as well as the foundation.
+              Report: We got one of our oncologists who designed a suitable
+              management guideline for her. She was to be handled by a
+              multispecialty schedule with top-of-the-range cancer drugs, but
+              the cost was very huge and seemed unaffordable to the patient,
+              as well as the foundation.
             </p>
-            <p className="mb-3">Outcome: She is still on management</p>
-
-            <p className="mb-3">
-              Our observation: • It is a huge cost to give quality management to
-              combat cancer, and it seems that it’s a great task for just an
-              individual to bear. African communities need a lot of
-              intervention, as well as training in order to be equal to the task
-              of fighting cancer.
-            </p>
-          </div>
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 5:</p>
-            <p className="mb-3">Description: A 42yrs old female</p>
+            <p className="mb-3">Outcome: She is still on management.</p>
             <p>
+              Our observation: it is a huge cost to give quality management
+              to combat cancer, and it seems a great task for just an
+              individual to bear. African communities need a lot of
+              intervention, as well as training, in order to be equal to the
+              task of fighting cancer.
+            </p>
+          </StoryCard>
+
+          <StoryCard
+            caseNumber={5}
+            tag="Breast Cancer"
+            summary="A 42-year-old female diagnosed with invasive ductal carcinoma who absconded to alternative care out of anxiety about mastectomy, until it grew worse."
+            name="Mrs Docas Okeowo"
+            location="Ijebu Ode"
+          >
+            <p className="mb-3">
               Nature: initially diagnosed with invasive ductal carcinoma,
               advised to go for mastectomy, but absconded due to anxiety.
               Resorted to alternative care until it grew worse.
             </p>
-
             <p className="mb-3">
               Date she contacted the foundation: 10th August, 2021
             </p>
@@ -253,306 +236,240 @@ bg-no-repeat h-[50vh] md:h-[90vh] bg-cover bg-fixed"
             </p>
             <p className="mb-3">
               The role the foundation played: discussed her case with
-              oncologists in our network, who drew up a management plan for her
-              and offered to help with subsidized cost. She was advised to do
-              some rounds of chemotherapy before surgery, then further chemo.
-              <br />
-              <br />
-              Report: the patient could not raise enough money to complement the
-              support the foundation could afford to give, then she sourced for
-              Doctor who would just do the surgery right away. The foundation
-              couldn’t put up with such a dangerous management approach and the
-              patient absconded to self help.
-              <br />
-              <br />
-              Outcome: we couldn’t follow up
-            </p>
-
-            <p className="mb-3">Our observation:</p>
-
-            <ul className="mb-3">
-              <li>
-                • Fear of medical invasive procedure, especially mastectomy
-              </li>
-              <li>
-                • Lack of fund for appropriate management or treatment plan.
-              </li>
-              <li>• Poverty</li>
-            </ul>
-
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Mrs Docas Okeowo
-              </h4>
-              <p className="text-red-700 font-bold text-lg">IJEBU ODE</p>
-            </div>
-          </div>
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 6:</p>
-            <p className="mb-3">
-              Profession - A trader Diagnosis - Cancer of the cervix
-            </p>
-            <p>
-              Her Case Profiling:
-              <br />
-              Allegedly, she was diagnosed by a Gynecologist at a private
-              hospital. Surgery was performed, biopsy taken and analysed. Her
-              histology reportedly revealed a first stage Ovarian cancer. She
-              reportedly underwent 2 rounds of chemotherapy in the same
-              hospital, but absconded due to her fear of complications from the
+              oncologists in our network, who drew up a management plan for
+              her and offered to help with subsidized cost. She was advised
+              to do some rounds of chemotherapy before surgery, then further
               chemo.
             </p>
-
             <p className="mb-3">
-              She was said to have experience a relapse few months after and
-              went for second consultation after which she was referred to the
-              University College Hospital, Nigeria.. She was scheduled on 6
-              courses chemotherapy, and unfortunately she died few hours after
-              the 6th course, reportedly due to Anemia.
+              Report: the patient could not raise enough money to complement
+              the support the foundation could afford to give, then she
+              sourced a doctor who would just do the surgery right away. The
+              foundation couldn't put up with such a dangerous management
+              approach, and the patient absconded to self help.
             </p>
-            <p className="mb-3">Our Inference:</p>
+            <p className="mb-3">Outcome: we couldn't follow up.</p>
+            <p className="mb-2">Our observation:</p>
+            <ul className="list-disc pl-5">
+              <li>Fear of medical invasive procedure, especially mastectomy</li>
+              <li>Lack of fund for appropriate management or treatment plan</li>
+              <li>Poverty</li>
+            </ul>
+          </StoryCard>
 
-            <ul className="mb-3">
-              <li>• This patient had money to treat herself</li>
+          <StoryCard
+            caseNumber={6}
+            tag="Cervical Cancer"
+            summary="A trader diagnosed with cervical cancer who had the money to treat herself, but wasn't handled by a professional oncologist and relapsed."
+            name="Mrs Osho"
+          >
+            <p className="mb-3">
+              Profession: a trader. Diagnosis: cancer of the cervix.
+            </p>
+            <p className="mb-3">
+              Her case profiling: allegedly, she was diagnosed by a
+              gynecologist at a private hospital. Surgery was performed,
+              biopsy taken and analysed. Her histology reportedly revealed a
+              first stage ovarian cancer. She reportedly underwent 2 rounds
+              of chemotherapy in the same hospital, but absconded due to her
+              fear of complications from the chemo.
+            </p>
+            <p className="mb-3">
+              She was said to have experienced a relapse a few months after,
+              and went for a second consultation, after which she was
+              referred to the University College Hospital, Nigeria. She was
+              scheduled for 6 courses of chemotherapy, and unfortunately died
+              a few hours after the 6th course, reportedly due to anemia.
+            </p>
+            <p className="mb-2">Our inference:</p>
+            <ul className="list-disc pl-5">
+              <li>This patient had money to treat herself</li>
               <li>
-                • She was not handled by a professional oncologist i.e. adequate
-                and proper referral wasn’t doneShe was not handled by a
-                professional oncologist
+                She was not handled by a professional oncologist — adequate
+                and proper referral wasn't done
               </li>
-              <li>• Patient counselling and follow up was not adequate</li>
+              <li>Patient counselling and follow up was not adequate</li>
               <li>
-                • Proper therapeutic drug monitoring could have been done to
-                avert anemia.
+                Proper therapeutic drug monitoring could have been done to
+                avert anemia
               </li>
               <li>
-                • Largely, there is paucity of adequate oncology facilities,
-                professionals, and trainings in Nigeria
+                Largely, there is a paucity of adequate oncology facilities,
+                professionals, and training in Nigeria
               </li>
             </ul>
+          </StoryCard>
 
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">Mrs Osho</h4>
-            </div>
-          </div>
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 7:</p>
-            <p className="mb-3">Age:10</p>
+          <StoryCard
+            caseNumber={7}
+            tag="Brain Tumor"
+            summary="Age 10 — diagnosed with a brain tumor in June 2021. Two surgeries and radiation/chemotherapy so far, raised through family, friends, loans, and foundation support."
+            name="Hassan Oluwamayowa"
+            location="Isonyin, Ijebu"
+          >
             <p className="mb-3">
-              Diagnosis: Brain tumor in June 17,2021 at Babcock University
+              Diagnosis: brain tumor on June 17, 2021 at Babcock University
               Teaching Hospital, Ilishan, Ogun State.
             </p>
-
             <p className="mb-3">
-              Preliminary surgery was carried out on her on June 21,2021.
-              <br />
-              <br />
-              The first surgery cost #2.4million Naira which was raised from
-              family, friends and loans.
-              <br />
-              <br />
-              She had her major surgery on September, 29,2021 and that also cost
-              us a sum of #3million naira.
-              <br />
-              <br />
-              Thereafter, she was referred to Luth for Radiation and
-              Chemotherapy was concluded on December, 29,2021 at the sum of
-              about #2.5million.
-              <br />
-              <br />
-              The first stage was carried out on Wednesday, January 26,2022
-              while the second stage is to be carried out on March 28,2022.
-              <br />
-              <br />
-              Our foundation help them to raise money for two sections of the
-              chemotherapy. We also rendered counseling and other support.
+              Preliminary surgery was carried out on June 21, 2021. The first
+              surgery cost ₦2.4 million, raised from family, friends and
+              loans. He had his major surgery in September 2021, which also
+              cost a sum of ₦3 million.
             </p>
-
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Hassan Oluwamayowa
-              </h4>
-              <p className="text-red-700 font-bold text-lg">ISONYIN IJEBU</p>
-            </div>
-          </div>
-
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 8:</p>
             <p className="mb-3">
-              LOCAL GOVERNMENT- ABEOKUTA SOUTH
-              <br />
-              <br />
-              STATUS - MARRIED
-              <br />
-              <br />
-              OCCUPATION - TRADER
+              Thereafter, he was referred to LUTH for radiation, and
+              chemotherapy was concluded in December 2021 at a sum of about
+              ₦2.5 million. The first stage was carried out on Wednesday,
+              January 26, 2022, while the second stage was to be carried out
+              on March 28, 2022.
             </p>
             <p>
-              The cancer was detected June 2021 and it was on stage 4 then ,no
-              underline ailment prior to that time .
-              <br />
-              <br />
-              She has been given water ,blood and Augmentin so far in all
-              hospitals visited.
-              <br />
-              <br />
-              No surgery has been carried out except when the lump was
-              discovered in her breast in June and removed while a test that was
-              done on the lump revealed the cancer is on stage 4.
-              <br />
-              <br />
-              Her present health condition is poor ,her right breast has swollen
-              up and heavy while the left breast maintains the normal shape.
-              <br />
-              <br />
-              The hospital where the lump was discovered and surgery carried out
-              is FIRST CONTACT HOSPITAL ,KUTO,ABEOKUTA ,OGUN STATE
+              Our foundation helped raise money for two sections of the
+              chemotherapy, and rendered counseling and other support.
             </p>
+          </StoryCard>
 
+          <StoryCard
+            caseNumber={8}
+            tag="Breast Cancer"
+            summary="A married trader from Abeokuta South whose cancer was already stage 4 by the time it was detected — no surgery has been carried out beyond removing the lump."
+            name="Mrs Temitope Latifat"
+            location="Ota, Ogun State"
+          >
             <p className="mb-3">
-              She was said to have experience a relapse few months after and
-              went for second consultation after which she was referred to the
-              University College Hospital, Nigeria.. She was scheduled on 6
-              courses chemotherapy, and unfortunately she died few hours after
-              the 6th course, reportedly due to Anemia.
+              Local government: Abeokuta South. Status: married. Occupation:
+              trader.
             </p>
-            <p className="mb-3">Our Inference:</p>
-
-            <ul className="mb-3">
-              <li>• This patient had money to treat herself</li>
+            <p className="mb-3">
+              The cancer was detected June 2021 and was already stage 4 then,
+              with no underlying ailment prior to that time.
+            </p>
+            <p className="mb-3">
+              She has been given water, blood and Augmentin so far across all
+              hospitals visited. No surgery has been carried out except
+              removal of the lump discovered in her breast in June, which
+              testing revealed to be stage 4.
+            </p>
+            <p className="mb-3">
+              Her present health condition is poor — her right breast has
+              swollen up and heavy while the left breast maintains the
+              normal shape. The hospital where the lump was discovered and
+              removed is First Contact Hospital, Kuto, Abeokuta, Ogun State.
+            </p>
+            <p className="mb-3">
+              She was said to have experienced a relapse a few months after,
+              and went for a second consultation, after which she was
+              referred to University College Hospital, Nigeria. She was
+              scheduled for 6 courses of chemotherapy, and unfortunately died
+              a few hours after the 6th course, reportedly due to anemia.
+            </p>
+            <p className="mb-2">Our inference:</p>
+            <ul className="list-disc pl-5">
+              <li>This patient had money to treat herself</li>
               <li>
-                • She was not handled by a professional oncologist i.e. adequate
-                and proper referral wasn’t doneShe was not handled by a
-                professional oncologist
+                She was not handled by a professional oncologist — adequate
+                and proper referral wasn't done
               </li>
-              <li>• Patient counselling and follow up was not adequate</li>
+              <li>Patient counselling and follow up was not adequate</li>
               <li>
-                • Proper therapeutic drug monitoring could have been done to
-                avert anemia.
+                Proper therapeutic drug monitoring could have been done to
+                avert anemia
               </li>
               <li>
-                • Largely, there is paucity of adequate oncology facilities,
-                professionals, and trainings in Nigeria
+                Largely, there is a paucity of adequate oncology facilities,
+                professionals, and training in Nigeria
               </li>
             </ul>
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                Mrs Temitope Latifat
-              </h4>
-              <p className="text-red-700 font-bold text-lg">OTA, OGUN STATE</p>
-            </div>
-          </div>
+          </StoryCard>
 
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 9:</p>
-            <p className="mb-3">Date: Monday, 7th March, 2023 </p>
+          <StoryCard
+            caseNumber={9}
+            tag="Anorectal Adenocarcinoma"
+            summary="A 16-year-old in SS3, raised by a low-income father and aged grandparents, misdiagnosed twice before an accurate diagnosis and a chemotherapy plan the family can't fully afford."
+            name="Oresotu Oluwapelumi"
+            location="Ijebu Ode"
+          >
+            <p className="mb-3">Date: Monday, 7th March, 2023</p>
             <p className="mb-3">
-              Biodata and Family history:
-              <br />
-              <br />A 16yrs old female, currently in SS3 at OLAS secondary
-              school, Ijebu Ode. She is being raised by her father who is a PTA
-              teacher with a very low income, and her aged maternal grandparents
-              whom she currently lives with. Her mother died when she was 10yrs
-              old leaving her and her only brother. Her father remarried just
-              recently, the major reason they opted to live away from home, to
-              live with the grandparents.
+              Biodata and family history: a 16-year-old female, currently in
+              SS3 at OLAS Secondary School, Ijebu Ode. She is being raised by
+              her father, a PTA teacher with a very low income, and her aged
+              maternal grandparents whom she currently lives with. Her mother
+              died when she was 10 years old, leaving her and her only
+              brother. Her father remarried recently, the major reason they
+              opted to live away from home, with the grandparents.
             </p>
+            <p className="mb-3">
+              Case history: she reportedly started having lower abdominal
+              pain in early July 2022, and the guidance promptly attempted to
+              treat her with herb preparations whose names and compositions
+              couldn't be ascertained. This did not resolve the problem, and
+              towards the end of July, they took her to Elshaddai Hospital in
+              Ijebu Ode, where she was diagnosed with an infection, admitted,
+              and placed on treatment regimens. Her symptoms subsided
+              briefly, then resurged.
+            </p>
+            <p className="mb-3">
+              She was taken to Lagos by an aunt, where a hospital (name
+              unascertained) concluded she was having pelvic inflammatory
+              disease (PID) and piles. She was treated again with no
+              significant improvement. Back in Ijebu Ode, she noticed her
+              menstruation had stopped. At Elshaddai again, they hurriedly
+              assumed pregnancy until tests proved otherwise.
+            </p>
+            <p className="mb-3">
+              She was then taken to Detomi Hospital in Ijebu Ode. The
+              clinician there discovered she could be having a tumor and
+              referred her to Ogun State University Teaching Hospital
+              (OSUTH), where a series of tests — abdomino-pelvic scan,
+              abdominal CT, MRI, and biopsy histology — pointed to "anorectal
+              adenocarcinoma" with possible invasion to peripheral tissues.
+              She was placed on a regimen of 6 rounds of chemotherapy and has
+              taken the first round, at an estimated cost of ₦76,000; the
+              second round was expected to cost somewhat less. The family
+              currently has a financial incapability, which is the major
+              reason for consulting the foundation for financial support.
+            </p>
+            <p className="mb-3">
+              Foundation representatives met with the family on 7th March,
+              2023, and took her history as above. We provided detailed
+              counseling and observed that she would do well if her
+              psychosocial wellbeing — largely affected by unfavourable
+              family factors — could be attended to, especially by her
+              father. We counseled the father, who promised to adjust
+              favorably.
+            </p>
+            <p className="mb-3">
+              We also arranged to check her blood level (PCV) ahead of
+              another round of chemotherapy: she was reportedly anemic and
+              took 3 pints of blood prior to the first chemotherapy. Her
+              post-transfusion PCV was reportedly 33%, and 31% at our own
+              check — considered fair for 2 weeks after transfusion.
+            </p>
+            <p className="mb-3">
+              Though time is very short to commit to raising funds for her,
+              we remain hopeful to be able to support.
+            </p>
+            <p>
+              Conclusion: we recommend her for support from all quarters —
+              not only for this round of chemotherapy, but for the other
+              rounds until she completes her doses. We also hope to follow
+              up on how well she is adjusting to better psychosocial needs.
+            </p>
+          </StoryCard>
 
-            <p className="mb-3">
-              Case history:
-              <br />
-              <br />
-              She reportedly started having lower abdominal pain in early July
-              2022, and the guidance promptly attempted to treat her with herb
-              preparations which names and compositions we couldn’t ascertain.
-              This attempt did not resolve the problem, and towards the end of
-              same July, they took her to Elshaddai Hospital in Ijebu Ode for
-              medical attention. According to the report given to us, at
-              Elshaddai, they conducted series of tests, and they diagnosed her
-              of having infection. She was then admitted and placed on treatment
-              regimens pre and post admission. She reported that that her
-              symptoms subsided for a short while, but resurged after the short
-              while.
-              <br />
-              <br />
-              She was taken to Lagos by an aunt, where they again visited a
-              hospital (name couldn’t be ascertained) where they again conducted
-              series of tests on her, and just concluded she was having Pelvic
-              inflammatory Disease (PID) and pile. She was again treated but
-              there was no significant improvement. She returned to Ijebu Ode,
-              and at this time she noticed that her menstruation has stopped.
-              Curiously, she was again taken to Elshaddai hospital where she had
-              visited before, to complain. There they hurriedly assumed it was
-              pregnancy until they conducted tests and proved otherwise.
-              <br />
-              <br />
-              She then was taken to DETOMI hospital in Ijebu Ode. The Clinician
-              there took her history and discovered she could be having a tumor.
-              He referred her to Ogun State University Teaching Hospital (OSUTH)
-              where they conducted series of tests to include Abdomino-pelvic
-              scan, Abdominal CT, MRI, and biopsy histology. All results pointed
-              to “Anorectal Adenocarcinoma” with possible invasion to peripheral
-              tissues. Based on this diagnosis, she was placed on a management
-              regimen of 6 rounds of chemotherapy. She has taken the first
-              round. The second round will be due this Friday, 10th March, 2022.
-              Based on the first round which cost an estimate of seventy-six
-              thousand naira (N76,000.00), they expect the second to be somewhat
-              lower. But there is currently a financial incapability on the part
-              of the father, and the family. That is the major reason for
-              consulting the Oncology Medical and Health Foundation for
-              financial support. The foundation Initial Assessment:
-              Representatives of the foundation met with the family on the 7th
-              March, 2023, and took her history as enumerated above.
-              <br />
-              <br />
-              Further to that, we provided detailed counseling and we
-              surprisingly observed that the girl would do well, if her
-              psychosocial wellbeing can be attended to especially by her
-              father, and the bigger family. She was largely depressed due to
-              some un-favourable family factors which she narrated to us. We as
-              such counseled the father with her, and the father promised to
-              adjust favorably.
-              <br />
-              <br />
-              Again, the foundation made provision to check her blood level
-              (PCV), so as to ascertain if she is not anemic, as she prepares to
-              go for another round of chemotherapy: she was reportedly anemic,
-              and she took 3 pints of blood prior to the first chemotherapy. Her
-              post transfusion PCV was reportedly 33%. Her PCV 31% when we
-              checked and we considered this to be fair for 2 weeks after
-              transfusion.
-              <br />
-              <br />
-              Though, the foundation representatives made it clear that the time
-              is very short to commit to raising fund for them. We are still
-              hopeful to be able to support.
+          <StoryCard
+            caseNumber={10}
+            tag="Blood Cancer"
+            summary="A 14-year-old girl diagnosed with cancer of the blood, still undergoing treatment at LASUTH after presenting with abdominal pain."
+          >
+            <p>
+              It started with an abdominal pain, and on getting to a general
+              hospital, tests were carried out and the sickness was
+              discovered. She's still undergoing treatment.
             </p>
-
-            <p className="mb-3">
-              Conclusion:
-              <br />
-              <br />
-              We recommend her for support from all quarters; not only for this
-              round of chemotherapy, but also for the other rounds till she
-              completes her doses. We also hopes to follow up on how well she is
-              adjusting to a better psychosocial needs.
-            </p>
-
-            <div className="mt-4">
-              <h4 className="text-gray-700 font-semibold text-lg">
-                ORESOTU Oluwapelumi
-              </h4>
-              <p className="text-red-700 font-bold text-lg">IJEBU ODE</p>
-            </div>
-          </div>
-          <div className="text-[#3c4050]">
-            <p className="mb-3">Case 10:</p>
-            <p className="mb-3">
-              A 14 years old girl diagnosed of cancer of the blood and still
-              undergoing treatment at LASUTH. It started with an abdominal pain
-              and on getting to general hospital, test where carried out and the
-              sickness was discovered. She's still undergoing treatment.
-            </p>
-          </div>
+          </StoryCard>
         </div>
       </section>
 

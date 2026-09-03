@@ -5,11 +5,7 @@ import { Link } from "react-router-dom";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import { EffectFade, Autoplay, Pagination, Navigation } from "swiper/modules";
-import { SocialIcon } from "react-social-icons";
-import {
-  IoIosCheckboxOutline,
-  IoMdCheckmarkCircleOutline,
-} from "react-icons/io";
+import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import {
   FaNetworkWired,
   FaHeartbeat,
@@ -24,220 +20,210 @@ import "swiper/css/pagination";
 import Footer from "./component/Footer";
 import ScrollAnimation from "react-animate-on-scroll";
 import Blog from "./component/blogs";
+import BrandMotif from "./component/BrandMotif";
+import SoftBlobs from "./component/SoftBlobs";
+import Chip from "./component/Chip";
+import PillButton from "./component/PillButton";
+import YouTubeFacade from "./component/YouTubeFacade";
 
 const Home = () => {
   return (
     <div>
       <Navbar />
-      <section className="h-[80vh]  md:h-[90vh] relative">
-        <div className="absolute top-0 left-0 right-0 h-full w-full bg-black z-30 opacity-70 ">
-          <div className="relative h-full w-full  py-[150px]  lg:py-[150px]  px-[16px] md:px-[50px] lg:px-[100px]">
-            <p className="text-white text-[42px] md:text-[48px] lg:text-[64px] font-bold w-[90%]  md:w-[60%] lg:w-[60%] z-30">
-              Fight The Battle Of Cancer With Us In Africa
-            </p>
-            <button className="px-6 py-2 text-white bg-red-500 rounded-2xl">
-              SUPPORT US
-            </button>
-
-            <div className="flex flex-row md:flex-col md:absolute   left-2 bottom-[70px] mt-4">
-              <SocialIcon
-                url="https://facebook.com"
-                bgColor="transparent"
-                fgColor="white"
-                style={{ height: 28 }}
-              />
-              <SocialIcon
-                url="https://twitter.com"
-                bgColor="transparent"
-                fgColor="white"
-                style={{ height: 28 }}
-              />
-              <SocialIcon
-                url="https://pinterest.com"
-                bgColor="transparent"
-                fgColor="white"
-                style={{ height: 28 }}
-              />
-              <SocialIcon
-                url="https://google.com"
-                bgColor="transparent"
-                fgColor="white"
-                style={{ height: 28 }}
-              />
-              <SocialIcon
-                url="https://linkedin.com"
-                bgColor="transparent"
-                fgColor="white"
-                style={{ height: 28 }}
-              />
-            </div>
+      <section className="relative overflow-hidden bg-brand-blue-light px-[16px] md:px-[30px] pt-[50px] md:pt-[80px] pb-[50px] md:pb-[70px]">
+        <SoftBlobs />
+        <div className="relative max-w-[880px] mx-auto text-center mb-[50px] md:mb-[64px]">
+          <div className="flex justify-center mb-6">
+            <Chip>Oncology Medical Facilities &amp; Health Foundation</Chip>
+          </div>
+          <h1 className="font-display text-brand-ink text-[32px] md:text-[50px] lg:text-[56px] leading-[1.12] mb-7">
+            <span className="text-brand-blue-dark">Fighting cancer</span>
+            <span className="inline-flex mx-2 md:mx-3 h-[0.95em] w-[0.95em] items-center justify-center rounded-full bg-brand-magenta text-white text-[0.4em] align-middle translate-y-[-0.1em]">
+              <IoRibbonOutline />
+            </span>
+            <span className="text-brand-magenta-dark">restoring hope</span>
+            <br className="hidden md:block" /> across Africa
+          </h1>
+          <p className="text-gray-600 text-[16px] md:text-[19px] max-w-[56ch] mx-auto mb-9">
+            We fund treatment, run cancer awareness programmes, and are
+            building Nigeria's first world-class oncology research centre —
+            because too many people are losing this fight to a lack of
+            access, not a lack of hope.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <PillButton to="/support" variant="gold">
+              Support Us
+            </PillButton>
+            <PillButton to="/stories" variant="outline">
+              Read Our Stories
+            </PillButton>
           </div>
         </div>
-        <Swiper
-          centeredSlides={true}
-          autoplay={{
-            delay: 2500,
-            disableOnInteraction: false,
-          }}
-          effect={"fade"}
-          // pagination={{
-          //   clickable: true,
-          // }}
-          navigation={true}
-          modules={[EffectFade, Autoplay, Navigation]}
-          className="mySwiper w-full h-full"
-        >
-          <SwiperSlide>
-            <img
-              src="./asset/heart.jpeg"
-              alt=""
-              className="h-full w-full object-cover"
+
+        <div className="relative max-w-[1180px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+          <div className="md:col-span-1 bg-brand-blue-deep rounded-3xl p-6 flex flex-col justify-between min-h-[210px]">
+            <CountUp
+              end={2178}
+              duration={2.5}
+              enableScrollSpy
+              className="font-display text-white text-[32px] md:text-[36px] block"
             />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img
-              src="./asset/cells.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img
-              src="./asset/blackDoctor.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img
-              src="./asset/heart.jpeg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </SwiperSlide>
-          <SwiperSlide>
+            <p className="text-gray-300 text-[14px] mt-2">
+              People supported directly with funding, monitoring, and
+              professional networking.
+            </p>
+          </div>
+          <Link
+            to="/stories"
+            className="md:col-span-1 bg-brand-magenta-light rounded-3xl overflow-hidden ring-1 ring-black/5 flex flex-col hover:ring-brand-magenta/40 transition-colors"
+          >
             <img
               src="./asset/happyChild.jpg"
               alt=""
+              className="h-[150px] w-full object-cover"
+            />
+            <div className="p-6">
+              <p className="font-display text-brand-ink text-[19px] mb-1">
+                Our Cancer Stories
+              </p>
+              <p className="text-brand-magenta-dark text-[14px]">
+                Real accounts from the families we've walked alongside →
+              </p>
+            </div>
+          </Link>
+          <div className="md:col-span-1 bg-brand-gold-light rounded-3xl p-6 flex flex-col justify-between min-h-[210px]">
+            <CountUp
+              end={10674}
+              duration={2.5}
+              enableScrollSpy
+              className="font-display text-brand-ink text-[32px] md:text-[36px] block"
+            />
+            <p className="text-brand-ink/70 text-[14px] mt-2">
+              People sensitized through school and community awareness
+              programmes.
+            </p>
+          </div>
+          <div className="md:col-span-2 bg-white rounded-3xl overflow-hidden ring-1 ring-black/5 grid grid-cols-1 sm:grid-cols-2">
+            <div className="p-6 flex flex-col justify-center">
+              <p className="font-display text-brand-ink text-[20px] md:text-[22px] mb-3">
+                150 acres acquired for our research &amp; treatment campus
+              </p>
+              <PillButton to="/donate" variant="outline" icon="→">
+                See the project
+              </PillButton>
+            </div>
+            <img
+              src="./asset/scientist.jpg"
+              alt=""
+              className="h-[180px] sm:h-full w-full object-cover"
+            />
+          </div>
+          <div className="md:col-span-1 relative rounded-3xl overflow-hidden min-h-[210px]">
+            <img
+              src="./asset/nurselady.jpg"
+              alt=""
               className="h-full w-full object-cover"
             />
-          </SwiperSlide>
-        </Swiper>
-      </section>
-      <section className="py-[60px] md:py-[80px] gap-[30px] flex flex-col md:flex-row justify-between items-center bg-black ">
-        <div className="flex justify-center items-center w-full md:w-[50%]">
-          <img src="/asset/cancerRibbon.png" alt="Cancer" />
+            <div className="absolute inset-0 bg-brand-magenta-deep/55 flex items-end p-6">
+              <p className="text-white font-display text-[18px]">
+                Meet the team behind the work
+              </p>
+            </div>
+          </div>
         </div>
-        <div className=" w-full md:w-[50%] text-white">
-          <h2 className="text-[46px] font-semibold mb-3">
-            Cancer Is Killing Our Loved Ones!
-          </h2>
-
-          <ul className="flex flex-col gap-3">
-            <li>
-              <div className="flex justify-between itemscenter">
-                <p className="">Cervical Cancer</p>
-              </div>
-              <div className="w-full h-3 rounded-lg bg-gray-500 relative">
-                <ScrollAnimation animateIn="animate__zoomInLeft">
-                  <div className="w-[90%] h-3 rounded-lg bg-[#ff3984] absolute left-0 top-0 bottom-0" />
-                </ScrollAnimation>
-                <p className="absolute -top-[25px] right-[10%]">90%</p>
-              </div>
-            </li>
-            <li>
-              <div className="flex justify-between itemscenter">
-                <p>Breast Cancer</p>
-              </div>
-              <div className="w-full h-3 rounded-lg bg-gray-500 relative">
-                <ScrollAnimation animateIn="animate__zoomInLeft">
-                  <div className="w-[90%] h-3 rounded-lg bg-[#ff3984] absolute left-0 top-0 bottom-0" />{" "}
-                </ScrollAnimation>
-                <p className="absolute -top-[25px] right-[10%]">90%</p>
-              </div>
-            </li>
-            <li>
-              <div className="flex justify-between itemscenter">
-                <p>Lung Cancer</p>
-              </div>
-              <div className="w-full h-3 rounded-lg bg-gray-500 relative">
-                <ScrollAnimation animateIn="animate__zoomInLeft">
-                  <div className="w-[75%] h-3 rounded-lg bg-[#CC24FC] absolute left-0 top-0 bottom-0" />{" "}
-                </ScrollAnimation>
-                <p className="absolute -top-[25px] right-[25%]">75%</p>
-              </div>
-            </li>
-            <li>
-              <div className="flex justify-between itemscenter">
-                <p>Prostate Cancer</p>
-              </div>
-              <div className="w-full h-3 rounded-lg bg-gray-500 relative">
-                <ScrollAnimation animateIn="animate__zoomInLeft">
-                  <div className="w-[95%] h-3 rounded-lg bg-red-500 absolute left-0 top-0 bottom-0" />{" "}
-                </ScrollAnimation>
-                <p className="absolute -top-[25px] right-[5%]">95%</p>
-              </div>
-            </li>
-            <li>
-              <div className="flex justify-between itemscenter">
-                <p>Lymphoma</p>
-              </div>
-              <div className="w-full h-3 rounded-lg bg-gray-500 relative">
-                <ScrollAnimation animateIn="animate__zoomInLeft">
-                  <div className="w-[85%] h-3 rounded-lg bg-[#4285f4] absolute left-0 top-0 bottom-0" />{" "}
-                </ScrollAnimation>
-                <p className="absolute -top-[25px] right-[15%]">85%</p>
-              </div>
-            </li>
-            <li></li>
+      </section>
+      <section className="py-[70px] md:py-[100px] px-[16px] md:px-[30px] bg-brand-ink">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+          <div>
+            <Chip tone="text-brand-ink">The Scale Of It</Chip>
+            <h2 className="font-display text-white text-[28px] md:text-[38px] leading-[1.2] mt-5 mb-5">
+              Cancer is killing our loved ones — and survival often comes
+              down to how early it's caught.
+            </h2>
+            <p className="text-gray-400 text-[15px] md:text-[16px] max-w-[52ch]">
+              Five-year survival rates when detected and treated early,
+              across the cancers we see most often in the communities we
+              serve.
+            </p>
+          </div>
+          <ul className="flex flex-col gap-5">
+            {[
+              { label: "Cervical Cancer", pct: 90, tone: "bg-brand-magenta" },
+              { label: "Breast Cancer", pct: 90, tone: "bg-brand-blue" },
+              { label: "Lung Cancer", pct: 75, tone: "bg-brand-gold" },
+              { label: "Prostate Cancer", pct: 95, tone: "bg-brand-blue-dark" },
+              { label: "Lymphoma", pct: 85, tone: "bg-brand-magenta-dark" },
+            ].map((row) => (
+              <li key={row.label}>
+                <div className="flex justify-between items-baseline mb-2">
+                  <p className="text-white text-[15px]">{row.label}</p>
+                  <p className="text-gray-400 text-[13px] font-display">
+                    {row.pct}%
+                  </p>
+                </div>
+                <div className="w-full h-2 rounded-full bg-white/10 relative overflow-hidden">
+                  <ScrollAnimation animateIn="animate__zoomInLeft">
+                    <div
+                      className={`h-2 rounded-full ${row.tone}`}
+                      style={{ width: `${row.pct}%` }}
+                    />
+                  </ScrollAnimation>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
-      <section className="py-[50px] md:py-[70px] lg:py-[100px] px-[16px]">
+      <section className="py-[60px] md:py-[90px] px-[16px] bg-white">
         <ScrollAnimation animateIn="animate__fadeInUp">
-          <h2 className="text-[20px] md:text-[34px] font-bold text-center text-[#3c4050] w-[90%] md:w-[80%] mx-auto">
-            Everyday, we hear about tragic stories of a child, a father, a
-            mother or a great leader lost to cancer.
-          </h2>
+          <p className="font-display text-[22px] md:text-[32px] text-center text-brand-ink w-[90%] md:w-[70%] mx-auto leading-[1.3]">
+            "Everyday, we hear about tragic stories of a child, a father, a
+            mother or a great leader lost to cancer."
+          </p>
         </ScrollAnimation>
       </section>
-      <section className="py-[50px] bg-gray-100 px-3">
-        <div className="flex flex-col md:flex-row  mt-[30px] md:mt-[60px] ">
-          <div className="w-full md:w-[50%] h-full px-[16px] md:px-[22px] lg:px-[30px] py-[60px] bg-white">
-            <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px] lg:mb-[30px]">
-              The Challenge
-            </h2>
-            <p className="text-[16px] md:text-[18px] lg:text-[20px] text-[#070707]">
-              Cancer is a leading cause of death worldwide, accounting for 7.6
-              million deaths (about 13% of all deaths) , and is projected to
-              continue rising, with an estimate of 13.1 million deaths in 2030
-              (Globocan 2020). In Nigeria, about 10,000 cancer deaths are
-              recorded annually while 250,000 new cases are recorded yearly ( G
-              lobocan 2020). The report of World Health Organization (WHO)
-              reflects the alarming shortage of functional cancer control plans
-              in sub Saharan countries despite the enormity of socioeconomic
-              havocs it poses to the countries.
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-slate-50">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <div>
+            <Chip>The Challenge</Chip>
+            <p className="font-display text-brand-ink text-[24px] md:text-[30px] leading-[1.3] mt-5 mb-5">
+              Cancer is a leading cause of death worldwide — and Nigeria
+              faces it with almost none of the infrastructure it needs.
+            </p>
+            <p className="text-[15px] md:text-[16px] text-gray-600">
+              Cancer accounts for 7.6 million deaths worldwide (about 13% of
+              all deaths), projected to rise to 13.1 million by 2030
+              (Globocan 2020). In Nigeria alone, about 10,000 cancer deaths
+              are recorded annually while 250,000 new cases are recorded
+              yearly. The World Health Organization has flagged the alarming
+              shortage of functional cancer control plans across
+              sub-Saharan Africa, despite the scale of harm it causes.
             </p>
           </div>
-          <div className="w-full md:w-[50%] hidden md:block">
+          <div className="rounded-3xl overflow-hidden">
             <img
               src="./asset/bloodbag.jpg"
               alt=""
-              className="h-full object-cover"
+              className="w-full h-[280px] md:h-[380px] object-cover"
             />
           </div>
         </div>
       </section>
-      <section className="px-[16px] py-[30px] md:py-[80px] bg-[#000435]">
-        <p className="text-[22px] md:text-[42px] lg:text-[50px] text-white font-bold text-center mb-[16px]">
-          How We Are Fighting Cancer
+      <section className="px-[16px] py-[70px] md:py-[100px] bg-brand-blue-deep relative overflow-hidden">
+        <img
+          src="./asset/cells.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-brand-blue-deep/85" />
+        <BrandMotif className="absolute inset-0 w-full h-full" opacity={0.09} id="fighting-motif" />
+        <div className="relative flex justify-center mb-6">
+          <Chip>How We're Fighting Cancer</Chip>
+        </div>
+        <p className="relative font-display text-[26px] md:text-[42px] text-white text-center mb-3">
+          We're building a world-class oncology and research centre in
+          Nigeria for Africa
         </p>
-        <ScrollAnimation animateIn="animate__fadeInUp">
-          <p className="text-[18px] md:text-[24px] lg:text-[27px] text-gray-400  text-center">
-            We are building a world-class oncology and research center in
-            Nigeria for Africa
-          </p>
-        </ScrollAnimation>
         <Swiper
           centeredSlides={true}
           autoplay={{
@@ -250,7 +236,7 @@ const Home = () => {
           }}
           navigation={true}
           modules={[EffectFade, Autoplay, Pagination, Navigation]}
-          className="mySwiper max-w-[805px] rounded-lg h-full mt-[30px] md:mt-[60px]"
+          className="relative mySwiper max-w-[805px] rounded-3xl overflow-hidden h-full mt-[40px] md:mt-[60px]"
         >
           <SwiperSlide>
             <img
@@ -275,369 +261,277 @@ const Home = () => {
           </SwiperSlide>
         </Swiper>
       </section>
-      <section className="py-[30px] md:py-[60px] px-[16px] md:px-[30px] bg-slate-100">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px]  font-bold mb-[18px] md:mb-[24px]">
-          Our Goals
-        </h2>
-        <p className="text-[18px] mb-[16px]">
-          The objectives of the project are to improve cancer control in the
-          Nigeria and sub Saharan Africa, specifically:
-        </p>
-
-        <ul className="flex flex-col gap-3">
-          <ScrollAnimation animateIn="animate__fadeInRight">
-            <li className="flex gap-2 md:gap-3 items-center text-white px-2 py-2 md:py-3 bg-[#ff3000] rounded-md md:w-[80%] lg:w-[70%]">
-              <div>
-                <IoIosCheckboxOutline className="text-[24px]" />
-              </div>
-              <div>
-                1. To reduce cancer incidence (number of new cases of cancer)
-              </div>
-            </li>
-          </ScrollAnimation>
-          <ScrollAnimation animateIn="animate__fadeInLeft">
-            <li className="flex gap-2 md:gap-3 items-center text-white px-2 py-2 md:py-3 bg-yellow-500 rounded-md md:w-[80%] lg:w-[70%]">
-              <div>
-                <IoIosCheckboxOutline className="text-[24px]" />
-              </div>
-              <div>2. To reduce mortality due to cancer</div>
-            </li>
-          </ScrollAnimation>
-          <ScrollAnimation animateIn="animate__fadeInRight">
-            <li className="flex gap-2 md:gap-3 items-center text-white px-2 py-2 md:py-3 bg-blue-500 rounded-md md:w-[80%] lg:w-[70%]">
-              <div>
-                <IoIosCheckboxOutline className="text-[24px]" />
-              </div>
-              <div>
-                3. To improve access to cancer services for the Nigeria
-                population, closer to their homes;
-              </div>
-            </li>
-          </ScrollAnimation>
-          <ScrollAnimation animateIn="animate__fadeInLeft">
-            <li className="flex gap-2 md:gap-3 items-center text-white px-2 py-2 md:py-3 bg-purple-500 rounded-md md:w-[80%] lg:w-[70%]">
-              <div>
-                <IoIosCheckboxOutline className="text-[24px]" />
-              </div>
-              <div>
-                4. To improve the quality of life for patients in Nigeria and
-                sub Saharan Africa who are living with cancer.
-              </div>
-            </li>
-          </ScrollAnimation>
-        </ul>
-      </section>
-      <section className="py-[30px] md:py-[60px] px-[16px] md:px-[30px] bg-slate-100">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px] text-center">
-          Our Objectives
-        </h2>
-
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-          <li className="flex flex-row md:flex-col md:items-center hover:scale-110 ease-in-out duration-300 transition-all gap-3 bg-white rounded-lg p-2 md:py-5">
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-white">
+        <div className="max-w-[1180px] mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-14 border-t border-black/10 pt-10 mb-4">
             <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full">
-                <IoMdCheckmarkCircleOutline className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
+              <Chip>How We'll Get There</Chip>
             </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Diagnosis & Treatment
-              </h3>
-              <p>
-                To build and manage a top ranged oncology and Medical
-                Diagnostics and treatment facility
-              </p>
-            </div>
-          </li>
-          <li className="flex flex-row md:flex-col md:items-center hover:scale-110 ease-in-out duration-300 transition-all gap-3 bg-white rounded-lg p-2 md:py-5">
-            <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full">
-                <FaChartLine className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
-            </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Health Insurance
-              </h3>
-              <p>
-                To institute a transparent health insurance system for cancer
-                screening, diagnosis and treatment
-              </p>
-            </div>
-          </li>
-          <li className="flex flex-row md:flex-col md:items-center gap-3 hover:scale-110 ease-in-out duration-300 transition-all bg-white rounded-lg p-2 md:py-5">
-            <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full ">
-                <FaHeartbeat className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
-            </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Research & Training
-              </h3>
-              <p>
-                To undertake and collaborate on cancer research and facilitate
-                the training of Oncology Medical Professionals
-              </p>
-            </div>
-          </li>
-          <li className="flex flex-row md:flex-col hover:scale-110 ease-in-out duration-300 transition-all md:items-center gap-3 bg-white rounded-lg p-2 md:py-5">
-            <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full ">
-                <FaNetworkWired className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
-            </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Networking
-              </h3>
-              <p>To network with resourceful cancer centers across the world</p>
-            </div>
-          </li>
-
-          <li className="flex flex-row md:flex-col md:items-center hover:scale-110 ease-in-out duration-300 transition-all gap-3 bg-white rounded-lg p-2 md:py-5">
-            <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full ">
-                <BiSolidBuildingHouse className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
-            </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Enlightenment
-              </h3>
-              <p>To conduct enlightenment programme for the societies</p>
-            </div>
-          </li>
-          <li className="flex flex-row md:flex-col md:items-center hover:scale-110 ease-in-out duration-300 transition-all gap-3 bg-white rounded-lg p-2">
-            <div>
-              {" "}
-              <div className="h-[30px] w-[30px] md:h-[40px] md:w-[40px] flex justify-center items-center rounded-full">
-                <PiNotepadBold className="text-red-500 text-[24px] md:text-[28px] " />
-              </div>
-            </div>
-            <div className="md:text-center">
-              <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                Government Engagement
-              </h3>
-              <p>
-                To engage the government on effective Health and Environmental
-                Policies{" "}
-              </p>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section className="py-[30px] md:py-[60px] px-[16px] md:px-[30px] bg-slate-100">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px]">
-          We Are Making A difference
-        </h2>
-        <div className="flex flex-col md:flex-row items-center justify-center gap-5">
-          <div className="w-full md:w-[60%] lg:w-[50%]">
-            <ul>
-              <li className="flex flex-col md:flex-row justify-center items-center md:items-start p-4 md:justify-between gap-4 ">
-                <div>
-                  <FaStethoscope className="text-purple-500 text-[24px] " />
-                </div>
-                <div>
-                  <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                    Our Vision
-                  </h3>
-                  <p>
-                    Our Vision is to establish a world class research-based
-                    cancer hospital and fertility center, and institute a
-                    sustainable support programme to support Cancer and
-                    fertility patients in Nigeria and in Africa at large.
-                  </p>
-                </div>
-              </li>
-              <li className="flex flex-col md:flex-row justify-center items-center md:items-start p-4 md:justify-between gap-4 bg-white rounded-lg">
-                <div>
-                  <FaHeartbeat className="text-purple-500 text-[24px] " />
-                </div>
-                <div>
-                  <h3 className="text-[18px] md:text-[20px] font-bold text-[#000033] mb-2 md:mb-3">
-                    Our Mission
-                  </h3>
-                  <p>
-                    To bring cure, joy, and possibilities to the rich and the
-                    poor alike, who experience avoidable death as a result of
-                    lack of good health facilities, well trained and disciplined
-                    personnels, as well as conducive recuperating environment
-                  </p>
-                </div>
-              </li>
-            </ul>
+            <p className="font-display text-brand-ink text-[24px] md:text-[32px] leading-[1.25]">
+              Four goals guide every programme, every naira, and every
+              partnership we take on.
+            </p>
           </div>
-
-          <div className="flex justify-center items-center w-full md:w-[40%] lg:w-[50%]">
+          <ul className="grid md:grid-cols-2 gap-x-14">
+            {[
+              {
+                n: "01",
+                title: "Reduce cancer incidence",
+                body: "Cut the number of new cancer cases through prevention and early-detection outreach.",
+              },
+              {
+                n: "02",
+                title: "Reduce mortality",
+                body: "Get patients to appropriate, timely treatment before their cancer becomes unmanageable.",
+              },
+              {
+                n: "03",
+                title: "Improve access",
+                body: "Bring cancer services closer to home for communities across Nigeria and sub-Saharan Africa.",
+              },
+              {
+                n: "04",
+                title: "Improve quality of life",
+                body: "Support patients living with cancer, not just those we're able to cure.",
+              },
+            ].map((goal) => (
+              <ScrollAnimation animateIn="animate__fadeInUp" key={goal.n}>
+                <li className="flex gap-5 items-start border-t border-black/10 py-7">
+                  <span className="font-display text-gray-300 text-[36px] leading-none">
+                    {goal.n}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-brand-ink text-[19px] mb-1.5">
+                      {goal.title}
+                    </h3>
+                    <p className="text-gray-500 text-[15px]">{goal.body}</p>
+                  </div>
+                </li>
+              </ScrollAnimation>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-white">
+        <div className="max-w-[1180px] mx-auto">
+          <div className="flex justify-center mb-6">
+            <Chip>What We Actually Do</Chip>
+          </div>
+          <h2 className="font-display text-brand-ink text-[26px] md:text-[36px] text-center mb-12 md:mb-16">
+            Our Objectives
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            {[
+              {
+                icon: <IoMdCheckmarkCircleOutline />,
+                title: "Diagnosis & Treatment",
+                body: "To build and manage a top ranged oncology and medical diagnostics and treatment facility.",
+              },
+              {
+                icon: <FaChartLine />,
+                title: "Health Insurance",
+                body: "To institute a transparent health insurance system for cancer screening, diagnosis and treatment.",
+              },
+              {
+                icon: <FaHeartbeat />,
+                title: "Research & Training",
+                body: "To undertake and collaborate on cancer research and facilitate the training of oncology medical professionals.",
+              },
+              {
+                icon: <FaNetworkWired />,
+                title: "Networking",
+                body: "To network with resourceful cancer centers across the world.",
+              },
+              {
+                icon: <BiSolidBuildingHouse />,
+                title: "Enlightenment",
+                body: "To conduct enlightenment programmes for the societies we serve.",
+              },
+              {
+                icon: <PiNotepadBold />,
+                title: "Government Engagement",
+                body: "To engage the government on effective health and environmental policies.",
+              },
+            ].map((item, i) => (
+              <li
+                key={item.title}
+                className={`bg-slate-50 rounded-3xl p-6 transition-colors ${
+                  i % 2 === 0
+                    ? "hover:bg-brand-blue-light"
+                    : "hover:bg-brand-magenta-light"
+                }`}
+              >
+                <div
+                  className={`h-[46px] w-[46px] flex justify-center items-center rounded-full bg-white text-[20px] mb-4 shadow-sm ${
+                    i % 2 === 0 ? "text-brand-blue" : "text-brand-magenta"
+                  }`}
+                >
+                  {item.icon}
+                </div>
+                <h3 className="font-display text-[18px] text-brand-ink mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-gray-600 text-[14.5px]">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-slate-50">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <ul className="flex flex-col gap-5 order-2 md:order-1">
+            <li className="bg-white rounded-3xl p-6 flex gap-4">
+              <FaStethoscope className="text-brand-magenta text-[22px] shrink-0 mt-1" />
+              <div>
+                <h3 className="font-display text-[19px] text-brand-ink mb-1.5">
+                  Our Vision
+                </h3>
+                <p className="text-gray-600 text-[14.5px]">
+                  To establish a world-class research-based cancer hospital
+                  and fertility centre, and institute a sustainable support
+                  programme for cancer and fertility patients across Nigeria
+                  and Africa.
+                </p>
+              </div>
+            </li>
+            <li className="bg-white rounded-3xl p-6 flex gap-4">
+              <FaHeartbeat className="text-brand-magenta text-[22px] shrink-0 mt-1" />
+              <div>
+                <h3 className="font-display text-[19px] text-brand-ink mb-1.5">
+                  Our Mission
+                </h3>
+                <p className="text-gray-600 text-[14.5px]">
+                  To bring cure, joy, and possibility to the rich and the
+                  poor alike, who experience avoidable death for lack of good
+                  health facilities, trained personnel, and a conducive
+                  recuperating environment.
+                </p>
+              </div>
+            </li>
+          </ul>
+          <div className="order-1 md:order-2 rounded-3xl overflow-hidden bg-brand-blue-light">
             <img
               loading="lazy"
-              src="https://oncomhfoundation.org/wp-content/uploads/2022/07/Oncologycentrehj-1024x1019.png"
-              alt="doctor"
-              className="max-h-[400px]"
+              src="./asset/blackDoctor.jpg"
+              alt="A doctor consulting with a patient"
+              className="w-full h-[300px] md:h-[380px] object-cover"
             />
           </div>
         </div>
       </section>
-      <section className="relative h-[50vh] ">
+      <section className="relative min-h-[45vh] md:min-h-[50vh] mx-[16px] md:mx-[30px] my-[40px] md:my-[60px] rounded-3xl overflow-hidden flex flex-col justify-center">
         <img
           src="https://oncomhfoundation.org/wp-content/uploads/2022/07/2A5FB06D-5BD6-4353-8A51-FE75014A23B9.png-1.jpg"
           loading="lazy"
           alt=""
-          className="absolute top-0 left-0 right-0 h-full w-full object-cover -z-10"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="h-full w-full text-center flex flex-col justify-center z-10 text-white py-[24px] bg-[#000435] opacity-80">
-          <h3 className="text-[20px] md:text-[40px] font-bold mb-5">
+        <div className="absolute inset-0 bg-brand-blue-deep/75" />
+        <div className="relative text-center z-10 text-white py-[24px] px-[16px]">
+          <p className="font-display text-[24px] md:text-[38px] mb-5">
             The Project
-          </h3>
-          <p className="w-[90%] md:w-[70%] mx-auto text-[18px] md:text-[20px]">
-            This project is not a profit making initiative. It is to bring joy,
-            cure and possibilities to the rich and the poor alike, who are
-            experiencing avoidable deaths as a result of lack of good health
-            facilities, (to enhance the training of) well trained and
-            disciplined personnel, (and to provide) conducive recuperating
-            environments.
+          </p>
+          <p className="w-[90%] md:w-[65%] mx-auto text-[15px] md:text-[17px] text-gray-100">
+            This is not a profit-making initiative. It exists to bring joy,
+            cure, and possibility to the rich and poor alike, who face
+            avoidable deaths for lack of good health facilities — by
+            training disciplined personnel and providing conducive
+            recuperating environments.
           </p>
         </div>
       </section>
-      <section className="py-[30px] md:py-[80px] px-[16px] md:px-[30px] bg-slate-100">
-        <div className="flex justify-center items-center">
-          <ul className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-slate-50">
+        <div className="max-w-[1180px] mx-auto">
+          <div className="flex justify-center mb-10 md:mb-14">
+            <Chip>What We're Building</Chip>
+          </div>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+            {[
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/mri-g9bbf54628_1280.jpg",
+                label: "A Clinical Diagnostic and Oncology Centre",
+              },
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/C7118D40-BAAC-4B51-B023-2002189FBF21.pnggf_.jpg",
+                label: "A Standard ICU (Intensive Care Unit)",
+              },
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/2A5FB06D-5BD6-4353-8A51-FE75014A23B9.png-1.jpg",
+                label: "A Standard Operating Theater for Special Surgeries",
+              },
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/9B65F09B-0133-48BD-BE64-C0516B1577A3.png.jpg",
+                label: "A Recuperation Ward",
+              },
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/3A9E7F1C-113B-4882-ADDA-44A0C5EED808.png.jpg",
+                label: "A Fertility Clinic",
+              },
+              {
+                img: "https://oncomhfoundation.org/wp-content/uploads/2022/07/3D20AD18-6D5E-46AA-BB72-B71957E0501E.png-1.jpg",
+                label: "Research & Development Centre",
+              },
+            ].map((facility) => (
+              <li
+                key={facility.label}
+                className="bg-white rounded-3xl overflow-hidden ring-1 ring-black/5"
+              >
                 <img
                   loading="lazy"
                   decoding="async"
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/mri-g9bbf54628_1280.jpg"
+                  className="h-[160px] w-full object-cover"
+                  src={facility.img}
                   alt=""
                 />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>A Clinical Diagnostic and Oncology Centre</p>
-              </div>
-            </li>
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/C7118D40-BAAC-4B51-B023-2002189FBF21.pnggf_.jpg"
-                />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>A Standard ICU (Intensive Care Unit)</p>
-              </div>
-            </li>
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/2A5FB06D-5BD6-4353-8A51-FE75014A23B9.png-1.jpg"
-                />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>A Standard Operating Theater for Special Surgeries</p>
-              </div>
-            </li>
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/9B65F09B-0133-48BD-BE64-C0516B1577A3.png.jpg"
-                />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>A Recuperation Ward</p>
-              </div>
-            </li>
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/3A9E7F1C-113B-4882-ADDA-44A0C5EED808.png.jpg"
-                />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>A Fertility Clinic</p>
-              </div>
-            </li>
-            <li className="bg-white rounded-lg max-w-[340px]">
-              <div>
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                  className="rounded-tl-lg rounded-tr-lg h-[140px] w-full object-cover "
-                  src="https://oncomhfoundation.org/wp-content/uploads/2022/07/3D20AD18-6D5E-46AA-BB72-B71957E0501E.png-1.jpg"
-                />
-              </div>
-
-              <div className="py-4 text-center px-2">
-                <p>Research & Development Centre</p>
-              </div>
-            </li>
+                <div className="py-5 px-5">
+                  <p className="text-brand-ink text-[15px]">{facility.label}</p>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
-      <section className="py-[30px] md:py-[80px] px-[16px] md:px-[30px] bg-white">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px]">
-          We Are Making A difference
-        </h2>
-        <div className="flex flex-col-reverse md:flex-row items-center gap-8 ">
-          <div className="w-full md:w-[50%] flex justify-center items-center ">
-            <img src="./asset/nurselady.jpg" alt="" />
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-white">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <div className="rounded-3xl overflow-hidden">
+            <img
+              src="./asset/nurselady.jpg"
+              alt=""
+              className="w-full h-[280px] md:h-[380px] object-cover"
+            />
           </div>
-          <div className="w-full md:w-[50%]">
-            <ul className="flex flex-col gap-10">
-              <li className=" ">
-                <p className="text-[18px] md:text-[20px] josefin font-medium mb-3">
-                  BENEFIT 1
+          <div>
+            <Chip people>The Difference It Makes</Chip>
+            <ul className="flex flex-col gap-7 mt-6">
+              <li className="border-t border-black/10 pt-6">
+                <p className="font-display text-brand-ink text-[18px] mb-2">
+                  Closing the access gap
                 </p>
-                <p className="text">
+                <p className="text-gray-600 text-[14.5px]">
                   Addressing and mitigating the disparities of geography,
                   access, risk factors and health services integration that
-                  adversely impact upon cancer control outcomes for citizens.
+                  adversely impact cancer control outcomes for citizens.
                 </p>
               </li>
-              <li className="">
-                <p className="text-[18px] md:text-[20px] josefin font-medium mb-3">
-                  BENEFIT 2
+              <li className="border-t border-black/10 pt-6">
+                <p className="font-display text-brand-ink text-[18px] mb-2">
+                  Building for the long term
                 </p>
-                <p>
-                  Our Vision is to establish a world class research-based cancer
-                  hospital and fertility center, and institute a sustainable
-                  support programme to support Cancer and fertility patients in
-                  Nigeria and in Africa at large.
+                <p className="text-gray-600 text-[14.5px]">
+                  A world-class, research-based cancer hospital and fertility
+                  centre, with a sustainable support programme for cancer and
+                  fertility patients across Nigeria and Africa.
                 </p>
               </li>
             </ul>
           </div>
         </div>
       </section>
-      <section className="py-[30px] md:py-[50px] px-[16px] md:px-[30px] bg-slate-100">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px] text-center">
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-slate-50">
+        <div className="flex justify-center mb-8">
+          <Chip>Progress So Far</Chip>
+        </div>
+        <h2 className="font-display text-brand-ink text-[24px] md:text-[36px] mb-10 md:mb-14 text-center">
           Work already in progress
         </h2>
 
@@ -653,7 +547,7 @@ const Home = () => {
           }}
           navigation={true}
           modules={[EffectFade, Autoplay, Pagination, Navigation]}
-          className="mySwiper w-full md:w-[70%] mx-auto h-[300px] md:h-[400px]"
+          className="mySwiper w-full md:w-[70%] mx-auto h-[300px] md:h-[400px] rounded-3xl overflow-hidden"
         >
           <SwiperSlide>
             <img
@@ -699,86 +593,63 @@ const Home = () => {
           </SwiperSlide>
         </Swiper>
 
-        <ul className="mt-[50px] gap-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          <li className="text-center">
-            <CountUp
-              start={-10.039}
-              end={150}
-              duration={2.75}
-              enableScrollSpy={true}
-              className="text-[24px] md:text-[36px] text-[#6b8181]"
-            />
-            <IoRibbonOutline className="text-center mx-auto text-[28px]" />
-            <p className="text-[18px]">ACRES OF LAND ACQUIRED</p>
-          </li>
-          <li className="text-center">
-            <CountUp
-              start={-875.039}
-              end={10674}
-              duration={2.75}
-              enableScrollSpy={true}
-              className="text-[24px] md:text-[36px] text-[#6b8181]"
-            />
-            <IoRibbonOutline className="text-center mx-auto text-[28px]" />
-            <p className="text-[18px]">PEOPLE SENSITIZED</p>
-          </li>
-          <li className="text-center">
-            <CountUp
-              start={-875.039}
-              end={64566380}
-              duration={2.75}
-              enableScrollSpy={true}
-              className="text-[24px] md:text-[36px] text-[#6b8181]"
-            />
-            <IoRibbonOutline className="text-center mx-auto text-[28px]" />
-            <p className="text-[18px]">MILLION NAIRA RAISED</p>
-          </li>
-          <li className="text-center">
-            <CountUp
-              start={-875.039}
-              end={2178}
-              duration={2.75}
-              enableScrollSpy={true}
-              className="text-[24px] md:text-[36px] text-[#6b8181]"
-            />
-            <IoRibbonOutline className="text-center mx-auto text-[28px]" />
-            <p className="text-[18px]">PEOPLE SUPPORTED</p>
-          </li>
+        <ul className="mt-[40px] md:mt-[50px] gap-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+          {[
+            { end: 150, label: "Acres Of Land Acquired" },
+            { end: 10674, label: "People Sensitized" },
+            { end: 64566380, label: "Naira Raised" },
+            { end: 2178, label: "People Supported" },
+          ].map((stat) => (
+            <li
+              key={stat.label}
+              className="bg-white rounded-3xl p-6 text-center ring-1 ring-black/5"
+            >
+              <CountUp
+                end={stat.end}
+                duration={2.75}
+                enableScrollSpy={true}
+                className="font-display text-[26px] md:text-[32px] text-brand-blue-dark block"
+              />
+              <p className="text-gray-500 text-[13px] uppercase tracking-wide mt-2">
+                {stat.label}
+              </p>
+            </li>
+          ))}
         </ul>
       </section>
-      <section className="py-[30px] md:py-[50px] px-[16px] md:px-[30px] bg-white">
-        <div className="flex flex-col md:flex-row items-center mt-[50px] gap-[40px]">
-          <div className="w-full md:w-[50%]">
-            <h2 className="text-[#eb0733] text-[18px] md:text-[28px] font-bold mb-[18px] md:mb-[24px] w-full ">
-              Project Inspired through a life changing experiences of a cancer
-              survivor.
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-white">
+        <div className="max-w-[1180px] mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+          <div>
+            <Chip people>Where It Started</Chip>
+            <h2 className="font-display text-brand-ink text-[22px] md:text-[28px] leading-[1.35] mt-5 mb-5">
+              Project inspired through a life-changing experience of a
+              cancer survivor.
             </h2>
-            <p>
-              The project was conceived and born out of the need to give back to
-              the society as a result of a life changing experience with cancer
-              . As a diagnosed cancer patient who has been in and out of the of
-              the best health institutions in Europe and America , and seeing
-              how human lives are being valued by the governments of these
-              nations, the health workers, and their citizens at large. It is so
-              heart rending to know that while I had the opportunity to access
-              the best treatment abroad at a very high and later subsidized
-              costs, my late elder brother who was trained in the UK from first
-              degree to PhD level at Lancaster University by his very hard
-              working and committed mother was diagnosed of lung cancer in
-              Nigeria. Two years after, he eventually lost the battle to cancer.
+            <p className="text-gray-600 text-[15px]">
+              The project was conceived out of the need to give back after a
+              life-changing experience with cancer. As a diagnosed patient
+              who has been in and out of the best health institutions in
+              Europe and America, it is heart-rending to know that while I
+              had the opportunity to access the best treatment abroad, my
+              late elder brother — trained in the UK from first degree to
+              PhD level at Lancaster University — was diagnosed with lung
+              cancer in Nigeria. Two years later, he lost the battle.
             </p>
           </div>
-          <div className="w-full md:w-[50%] flex justify-center ">
+          <div className="rounded-3xl overflow-hidden bg-brand-magenta-light flex justify-center items-center p-6">
             <img
               src="https://oncomhfoundation.org/wp-content/uploads/2022/07/Oncologycentreed-1024x925.png"
               alt=""
-              className="h-[300px] md:h-[400px] "
+              className="h-[280px] md:h-[360px]"
             />
           </div>
         </div>
       </section>
-      <section className="py-[30px] md:py-[60px] px-[16px] md:px-[30px] bg-slate-100">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px] text-center">
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-slate-50">
+        <div className="flex justify-center mb-6">
+          <Chip people>On The Ground</Chip>
+        </div>
+        <h2 className="font-display text-brand-ink text-[24px] md:text-[36px] mb-10 md:mb-14 text-center">
           Our Awareness Programmes
         </h2>
         <Swiper
@@ -794,7 +665,7 @@ const Home = () => {
           }}
           navigation={true}
           modules={[EffectFade, Autoplay, Pagination, Navigation]}
-          className="mySwiper w-full md:w-[70%] mx-auto h-[200px]"
+          className="mySwiper w-full md:w-[70%] mx-auto h-[200px] rounded-3xl overflow-hidden"
         >
           <SwiperSlide>
             <img
@@ -848,103 +719,80 @@ const Home = () => {
         </Swiper>
 
         <div className="w-full flex justify-center mt-[40px]">
-          <Link to="/event">
-            <button className="bg-orange-500 text-white text-[18px] font-medium py-2 px-3 rounded-[40px]">
-              Explore
-            </button>
-          </Link>
+          <PillButton to="/event" variant="solid">
+            Explore
+          </PillButton>
         </div>
       </section>
-      <section className="py-[30px] md:py-[80px] px-[16px] md:px-[30px] bg-white">
-        <h2 className="text-[#eb0733] text-[22px] md:text-[42px] font-bold mb-[26px] md:mb-[40px] text-center">
+      <section className="py-[60px] md:py-[90px] px-[16px] md:px-[30px] bg-white">
+        <div className="flex justify-center mb-6">
+          <Chip people>Meet The Voices</Chip>
+        </div>
+        <h2 className="font-display text-brand-ink text-[24px] md:text-[36px] mb-10 md:mb-14 text-center">
           Hear From Some of Our Team Members
         </h2>
 
-        <div className="flex justify-center sm:justify-between gap-[16px] flex-wrap items-center">
-          <div className="max-w-[300px] rounded-lg shadow-lg">
-            <iframe
-              width="300"
-              height="240"
-              src="https://www.youtube.com/embed/qw1zBaCNocw?si=WUNkKuFas1kx7-zG"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <div className="py-5 px-3 w-full bg-white text-center rounded-bl-lg rounded-br-lg">
-              <p className="font-bold text-[18px]">Mrs Abiola Adetoro</p>
-              <p>Executive Director</p>
+        <div className="max-w-[1180px] mx-auto flex justify-center sm:justify-between gap-5 flex-wrap items-start">
+          {[
+            {
+              videoId: "qw1zBaCNocw",
+              name: "Mrs Abiola Adetoro",
+              role: "Executive Director",
+            },
+            {
+              videoId: "yodBOifGD0s",
+              name: "Mrs Yetunde Adenusi",
+              role: "Counselor",
+            },
+            {
+              videoId: "gWptlrc2h6A",
+              name: "Mr Omiwole Olutola",
+              role: "Researcher",
+            },
+            {
+              videoId: "B1T-EgTQ7eU",
+              name: "Miss Aisha Amuludun",
+              role: "Programme Director",
+            },
+          ].map((member) => (
+            <div
+              key={member.name}
+              className="max-w-[300px] rounded-3xl overflow-hidden ring-1 ring-black/5 bg-white"
+            >
+              <YouTubeFacade videoId={member.videoId} title={member.name} />
+              <div className="py-5 px-3 w-full text-center">
+                <p className="font-display text-[16px] text-brand-ink">
+                  {member.name}
+                </p>
+                <p className="text-gray-500 text-[14px]">{member.role}</p>
+              </div>
             </div>
-          </div>
-          <div className="max-w-[300px] rounded-lg shadow-lg">
-            <iframe
-              width="300"
-              height="240"
-              src="https://www.youtube.com/embed/yodBOifGD0s?si=3DEw-wx0c-o8tjBj"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <div className="py-5 px-3 w-full bg-white text-center rounded-bl-lg rounded-br-lg">
-              <p className="font-bold text-[18px]">Mrs Yetunde Adenusi</p>
-              <p>Counselor</p>
-            </div>
-          </div>
-          <div className="max-w-[300px] rounded-lg shadow-lg">
-            <iframe
-              width="300"
-              height="240"
-              src="https://www.youtube.com/embed/gWptlrc2h6A?si=OFXcacwmPdfWPvpZ"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <div className="py-5 px-3 w-full bg-white text-center rounded-bl-lg rounded-br-lg">
-              <p className="font-bold text-[18px]">Mr Omiwole Olutola</p>
-              <p>Researcher</p>
-            </div>
-          </div>
-          <div className="max-w-[300px] rounded-lg shadow-lg">
-            <iframe
-              width="300"
-              height="240"
-              src="https://www.youtube.com/embed/B1T-EgTQ7eU?si=7SG5I0l-X5QbZsJs"
-              title="YouTube video player"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-            ></iframe>
-            <div className="py-5 px-3 w-full bg-white text-center rounded-bl-lg rounded-br-lg ">
-              <p className="font-bold text-[18px] ">Miss Aisha Amuludun</p>
-              <p>Programme Director</p>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section
-        className="bg-[url(https://oncomhfoundation.org/wp-content/uploads/2022/07/3D20AD18-6D5E-46AA-BB72-B71957E0501E.png-1.jpg)] 
-bg-no-repeat h-[50vh] md:h-[60vh] bg-cover bg-fixed"
-      >
-        <div className="bg-black opacity-70 w-full h-full text-center py-[80px] md:py-[80px] text-white">
-          <p className="text-[22px] md:text-[42px] font-bold mb-[18px] md:mb-[24px]">
+      <section className="relative min-h-[45vh] md:min-h-[55vh] mx-[16px] md:mx-[30px] my-[16px] rounded-3xl overflow-hidden flex flex-col justify-center">
+        <img
+          src="./asset/heart.jpeg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-magenta-deep/90 via-brand-magenta-deep/85 to-brand-blue-deep/90" />
+        <div className="relative text-center py-[48px] md:py-[80px] px-[16px] text-white">
+          <p className="font-display text-[24px] md:text-[38px] mb-5">
             We Need Your Help!
           </p>
           <ScrollAnimation animateIn="animate__fadeInUp">
-            <p className="text-[19px] md:text-[24px] font-bold mb-[18px] md:mb-[24px] md:w-[80%] lg:w-[70%] mx-auto">
-              Cancer poses a threat to the peaceful existence of humanity
+            <p className="text-[16px] md:text-[19px] mb-8 md:w-[80%] lg:w-[70%] mx-auto text-gray-100">
+              Cancer poses a threat to the peaceful existence of humanity,
               especially people in Africa. We need your support to rescue and
-              help a lot of people battling cancers in Africa.
+              help the people battling cancer across Africa.
             </p>
           </ScrollAnimation>
           <div className="w-full flex justify-center">
-            <Link to="/support">
-              <button className="bg-orange-500 text-white text-[18px] font-medium py-2 px-3 rounded-[40px]">
-                Support
-              </button>
-            </Link>
+            <PillButton to="/support" variant="gold">
+              Support
+            </PillButton>
           </div>
         </div>
       </section>
