@@ -1,10 +1,18 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { AiOutlineClose } from "react-icons/ai";
 
+// Each page renders its own Navbar, so it remounts on every navigation.
+// Play the logo's entrance once per visit, not on every page change.
+let logoIntroPlayed = false;
+
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
+  const [playIntro] = useState(() => !logoIntroPlayed);
+  useEffect(() => {
+    logoIntroPlayed = true;
+  }, []);
   const location = useLocation();
 
   const links = [
@@ -20,11 +28,13 @@ const Navbar = () => {
   return (
     <div className="sticky top-0 z-[99999999] w-full px-[16px] md:px-[30px] pt-[16px]">
       <div className="mx-auto flex max-w-[1180px] flex-row items-center justify-between rounded-full bg-white/95 backdrop-blur px-[10px] py-[6px] shadow-lg shadow-black/5 ring-1 ring-black/5">
-        <Link to="/" className="flex items-center pl-[8px]">
+        <Link to="/" className="group flex items-center pl-[8px]" aria-label="Home">
           <img
-            src="./asset/oncologyLogo.svg"
+            src="/asset/oncologyLogo.svg"
             alt=""
-            className="h-[52px] md:h-[60px]"
+            className={`h-[52px] md:h-[60px] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-[1.03] ${
+              playIntro ? "motion-safe:animate-logo-in" : ""
+            }`}
           />
         </Link>
 

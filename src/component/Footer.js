@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 pb-10 border-b border-white/15 gap-10">
           <div className="flex flex-col min-w-0 md:col-span-1">
             <img
-              src="./asset/oncologyLogo.svg"
+              src="/asset/oncologyLogo.svg"
               alt=""
               className="h-[46px] mb-4 bg-white rounded-xl p-1.5 w-fit"
             />
