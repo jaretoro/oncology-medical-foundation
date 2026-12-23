@@ -5,9 +5,9 @@ import {schemaTypes} from './schemas'
 
 export default defineConfig({
   name: 'default',
-  title: 'oncomsanity',
+  title: 'Oncology Medical Foundation',
 
-  projectId: 'proqvgu4',
+  projectId: 'j28bhv7e',
   dataset: 'production',
 
   plugins: [structureTool(), visionTool()],
